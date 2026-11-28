@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UP Agência | Criação de sites e marketing digital</title>
+  <meta name="description" content="UP Agência: criação de sites, soluções digitais e marketing digital. Sua presença digital começa aqui.">
+  <link rel="icon" href="logo.png">
+  <style>
+    :root {
+      --fundo: #02050d;
+      --fundo-2: #070d1c;
+      --cartao: #0a1326;
+      --azul: #1b6dff;
+      --azul-claro: #36a3ff;
+      --branco: #ffffff;
+      --texto: #c9d6ee;
+      --borda: rgba(54, 163, 255, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Cabeçalho */
+    header {
+      background: rgba(2, 5, 13, .92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--borda);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .marca {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 1px;
+      color: var(--branco);
+    }
+    .marca span { color: var(--azul-claro); }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: .95rem; }
+    nav a:hover { color: var(--azul-claro); }
+
+    /* Destaque */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 40px 0 70px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(27, 109, 255, .28), transparent 60%),
+        var(--fundo);
+    }
+    /* Riscos de luz diagonais, como na logo */
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 260px;
+      background: linear-gradient(to bottom, transparent, var(--azul-claro), transparent);
+      box-shadow: 0 0 18px 4px rgba(54, 163, 255, .6);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .hero::before { top: -40px; left: 6%; }
+    .hero::after { bottom: -40px; right: 6%; }
+    .hero .container { position: relative; z-index: 1; }
+
+    /* Faixa com os 3 itens da logo */
+    .faixa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0;
+      max-width: 760px;
+      margin: 44px auto 0;
+      text-align: left;
+    }
+    .faixa div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: .85rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--branco);
+      border-left: 2px solid var(--azul-claro);
+    }
+    .faixa div:first-child { border-left: 0; }
+    .faixa span { font-size: 1.8rem; }
+
+    .hero img.logo {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .hero h1 {
+      color: var(--branco);
+      font-size: 1.8rem;
+      line-height: 1.25;
+      margin: 10px 0 14px;
+    }
+    .hero h1 span { color: var(--azul-claro); }
+    .hero p { max-width: 620px; margin: 0 auto 30px; }
+    .botao {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+      color: var(--branco);
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(27, 109, 255, .55);
+    }
+    .botao:hover { filter: brightness(1.1); }
+
+    /* Seções */
+    section { padding: 64px 0; }
+    section.alt { background: var(--fundo-2); }
+    h2 { color: var(--branco); font-size: 1.7rem; margin: 0 0 8px; text-align: center; }
+    h2 span { color: var(--azul-claro); }
+    .sub { text-align: center; max-width: 620px; margin: 0 auto 38px; }
+
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .cartao {
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .cartao:hover { box-shadow: 0 0 22px rgba(27, 109, 255, .3); }
+    .cartao .icone { font-size: 2rem; margin-bottom: 8px; }
+    .cartao h3 { margin: 0 0 6px; color: var(--branco); }
+    .cartao p { margin: 0; font-size: .95rem; }
+
+    /* Etapas */
+    .etapas { counter-reset: passo; }
+    .etapas .cartao { position: relative; padding-top: 48px; }
+    .etapas .cartao::before {
+      counter-increment: passo;
+      content: counter(passo);
+      position: absolute;
+      top: 14px;
+      left: 22px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: var(--branco);
+      font-weight: 700;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sobre */
+    .sobre { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 760px) {
+      .sobre { grid-template-columns: 1.1fr .9fr; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+    .sobre h2 { text-align: left; }
+    .destaques {
+      background: linear-gradient(135deg, #0b2a6b, var(--azul));
+      color: var(--branco);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .destaques ul { margin: 10px 0 0; padding-left: 20px; }
+    .destaques li { margin: 8px 0; }
+
+    /* Chamada final */
+    .chamada { text-align: center; background:
+      radial-gradient(circle at 50% 100%, rgba(27, 109, 255, .3), transparent 65%), var(--fundo-2); }
+    .chamada p { max-width: 560px; margin: 0 auto 26px; }
+
+    /* Contato */
+    .contato { text-align: center; }
+    .contato p { margin: 6px 0; }
+    .contato strong { color: var(--branco); }
+
+    footer {
+      border-top: 1px solid var(--borda);
+      color: #8ea2c7;
+      text-align: center;
+      padding: 24px 0;
+      font-size: .9rem;
+    }
+    footer b { color: var(--azul-claro); }
+
+    /* ===== Animações ===== */
+    @keyframes entrar {
+      from { opacity: 0; transform: scale(.9) translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    @keyframes pulsar {
+      0%, 100% { box-shadow: 0 0 18px rgba(27, 109, 255, .5); }
+      50%      { box-shadow: 0 0 36px rgba(54, 163, 255, 1); }
+    }
+    @keyframes risco {
+      0%, 100% { opacity: .25; }
+      50%      { opacity: 1; }
+    }
+
+    /* Destaque: tudo entra em sequência */
+    .hero img.logo { animation: entrar 1s ease-out both, flutuar 6s ease-in-out 1s infinite; }
+    .hero h1       { animation: subir .8s ease-out .35s both; }
+    .hero p        { animation: subir .8s ease-out .5s both; }
+    .hero .botao   { animation: subir .8s ease-out .65s both, pulsar 2.4s ease-in-out 1.6s infinite; }
+    .faixa         { animation: subir .8s ease-out .8s both; }
+    .faixa span    { display: inline-block; animation: flutuar 3s ease-in-out infinite; }
+    .faixa div:nth-child(2) span { animation-delay: .5s; }
+    .faixa div:nth-child(3) span { animation-delay: 1s; }
+
+    /* Riscos de luz piscando */
+    .hero::before { animation: risco 3.5s ease-in-out infinite; }
+    .hero::after  { animation: risco 3.5s ease-in-out 1.7s infinite; }
+
+    /* Aparecer ao rolar a página */
+    .revelar { opacity: 0; }
+    .revelar.visivel {
+      opacity: 1;
+      animation: subir .7s ease-out backwards;
+      animation-delay: var(--atraso, 0s);
+    }
+
+    /* Cartões sobem um pouco ao passar o dedo/mouse */
+    .cartao { transition: transform .25s ease, box-shadow .25s ease; }
+    .cartao:hover { transform: translateY(-6px); }
+    .botao { transition: filter .2s ease; }
+
+    /* Respeita quem prefere menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .revelar { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="#inicio" class="marca">UP <span>AGÊNCIA</span></a>
+      <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Como trabalhamos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="inicio">
+      <div class="container">
+        <!-- Envie sua logo para o GitHub com o nome logo.png -->
+        <img class="logo" src="logo.png" alt="UP Agência - Sua presença digital começa aqui" onerror="this.style.display='none'">
+        <h1>Criação de sites e <span>marketing digital</span> para o seu negócio crescer</h1>
+        <p>Sites profissionais e estratégias digitais para a sua empresa ser encontrada, lembrada e escolhida na internet.</p>
+        <a class="botao" href="https://wa.me/5599992015430?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento.">Solicitar orçamento</a>
+        <div class="faixa">
+          <div><span>💻</span>Criação<br>de sites</div>
+          <div><span>🚀</span>Soluções<br>digitais</div>
+          <div><span>📈</span>Faça seu negócio<br>crescer</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="servicos" class="alt">
+      <div class="container">
+        <h2>O que <span>fazemos</span></h2>
+        <p class="sub">Tudo o que a sua empresa precisa para crescer no ambiente digital, em um só lugar.</p>
+        <div class="grade">
+          <div class="cartao">
+            <div class="icone">💻</div>
+            <h3>Criação de sites</h3>
+            <p>Sites institucionais, páginas de vendas e lojas virtuais, rápidos, bonitos e adaptados para celular.</p>
+          </div>
+          <div class="cartao">
+            <div class="icone">🚀</div>
+            <h3>Soluções digitais</h3>
+            <p>Ferramentas e estratégias sob medida para levar o seu negócio ao próximo nível.</p>
+          </div>
+          <div class="cartao">
+            <div class="icone">📱</div>
+            <h3>Gestão de redes sociais</h3>
+            <p>Planejamento de conteúdo, design de posts e acompanhamento dos resultados do seu perfil.</p>
+          </div>
+          <div class="cartao">
+            <div class="icone">🎯</div>
+            <h3>Tráfego pago</h3>
+            <p>Campanhas no Google e nas redes sociais para levar clientes interessados até você.</p>
+          </div>
+          <div class="cartao">
+            <div class="icone">🔎</div>
+            <h3>SEO</h3>
+            <p>Otimização para a sua empresa aparecer melhor nas buscas do Google.</p>
+          </div>
+          <div class="cartao">
+            <div class="icone">📈</div>
+            <h3>Estratégia digital</h3>
+            <p>Diagnóstico e plano de ação para fazer o seu negócio crescer com consistência.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <h2>Como <span>trabalhamos</span></h2>
+        <p class="sub">Um processo simples e transparente, do primeiro contato à entrega.</p>
+        <div class="grade etapas">
+          <div class="cartao">
+            <h3>Conversa inicial</h3>
+            <p>Entendemos o seu negócio, o seu público e o que você quer alcançar.</p>
+          </div>
+          <div class="cartao">
+            <h3>Proposta</h3>
+            <p>Apresentamos o plano, o prazo e o investimento, sem surpresas.</p>
+          </div>
+          <div class="cartao">
+            <h3>Criação</h3>
+            <p>Desenvolvemos o projeto e você acompanha e aprova cada etapa.</p>
+          </div>
+          <div class="cartao">
+            <h3>Entrega e suporte</h3>
+            <p>Publicamos tudo e continuamos por perto para ajustes e evolução.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="alt">
+      <div class="container sobre">
+        <div>
+          <h2>Sobre a <span>UP</span></h2>
+          <p>A UP Agência nasceu para ajudar empresas e profissionais a construírem uma presença digital forte e profissional.</p>
+          <p>Unimos design, tecnologia e estratégia para entregar sites e campanhas que geram resultado, com atendimento próximo e linguagem clara.</p>
+        </div>
+        <div class="destaques">
+          <strong>Por que escolher a UP?</strong>
+          <ul>
+            <li>Atendimento próximo e direto</li>
+            <li>Sites responsivos, pensados para celular</li>
+            <li>Foco em resultado, não só em estética</li>
+            <li>Processo claro, com prazos combinados</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEÇÃO DE DEPOIMENTOS (desativada)
+      Quando você tiver depoimentos REAIS, com autorização dos clientes,
+      apague as marcas de comentário (a linha com "inicio" e a linha com "fim")
+      e troque os textos abaixo.
+
+      inicio
+      <section id="depoimentos">
+        <div class="container">
+          <h2>O que dizem nossos <span>clientes</span></h2>
+          <p class="sub">Resultados que nos orgulham.</p>
+          <div class="grade">
+            <div class="cartao">
+              <p>"Escreva aqui o depoimento real do cliente."</p>
+              <p><strong>Nome do cliente</strong><br>Empresa</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      fim
+    -->
+
+    <section class="chamada">
+      <div class="container">
+        <h2>Sua presença digital <span>começa aqui</span></h2>
+        <p>Conte o que você precisa e receba uma proposta sem compromisso.</p>
+        <a class="botao" href="https://wa.me/5599992015430?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento.">Falar no WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <div class="container">
+        <h2>Fale com a <span>gente</span></h2>
+        <p class="sub">Respondemos o mais rápido possível.</p>
+        <p>📞 WhatsApp: <a href="https://wa.me/5599992015430"><strong>(99) 99201-5430</strong></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 UP Agência. Todos os direitos reservados.<br>
+      Sua presença digital <b>começa aqui.</b>
+    </div>
+  </footer>
+
+  <script>
+    // Faz os blocos aparecerem aos poucos quando entram na tela
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var itens = document.querySelectorAll(
+        '.cartao, section h2, .sub, .sobre > div, .contato p, .chamada p'
+      );
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visivel');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      itens.forEach(function (el) {
+        var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--atraso', (i * 0.12) + 's');
+        el.classList.add('revelar');
+        obs.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
